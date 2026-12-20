@@ -550,14 +550,14 @@ button{font-family:inherit}
 .src{font-size:16px;line-height:1.7;color:rgba(230,227,212,.6);margin:26px 0 0}
 
 /* ============ 弹窗 ============ */
-.modal{position:absolute;inset:0;z-index:90;background:rgba(4,10,8,.94);display:flex;flex-direction:column;
+.modal{position:fixed;inset:0;z-index:120;background:rgba(4,10,8,.94);display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:56px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .modal.show{opacity:1;visibility:visible}
 .modal video{width:100%;max-height:60%;background:#000}
 .modal p{font-size:20px;line-height:1.6;color:#c9d4cf;margin:16px 0 0;text-align:center}
 .mclose{margin-top:24px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f0eadb;padding:12px 30px;
   border-radius:999px;font-size:22px;letter-spacing:.1em;cursor:pointer;align-self:flex-start}
-.lb{position:absolute;inset:0;z-index:95;background:rgba(4,10,8,.965);display:flex;flex-direction:column;justify-content:center;
+.lb{position:fixed;inset:0;z-index:121;background:rgba(4,10,8,.965);display:flex;flex-direction:column;justify-content:center;
   padding:44px 48px 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .lb.show{opacity:1;visibility:visible}
 .lb img{width:100%;max-height:560px;object-fit:contain;background:#000;border:1px solid rgba(255,255,255,.1)}
@@ -565,7 +565,7 @@ button{font-family:inherit}
 .lb p{font-size:24px;line-height:1.8;color:#d2dcd7;margin:0}
 .lb .note{margin-top:12px;color:#8fa39c}
 /* 四类问题说明弹窗（浅色阅读卡） */
-.sheet{position:absolute;inset:0;z-index:96;background:rgba(4,10,8,.8);display:flex;align-items:center;justify-content:center;
+.sheet{position:fixed;inset:0;z-index:122;background:rgba(4,10,8,.8);display:flex;align-items:center;justify-content:center;
   padding:56px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .sheet.show{opacity:1;visibility:visible}
 .shcard{width:100%;max-width:630px;background:#fbf8f0;color:#11221c;padding:34px 38px 28px;
@@ -2044,6 +2044,11 @@ button{font-family:inherit}
   var hudEl = document.querySelector('.hud'), progEl = document.querySelector('.prog');
   if (hudEl) document.body.appendChild(hudEl);
   if (progEl) document.body.appendChild(progEl);
+  /* 三个弹窗同样移出缩放层：fixed 相对视口覆盖，避免被长图 transform 降级 */
+  ['modal','lb','sheet'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) document.body.appendChild(el);
+  });
   /* 轨迹纵向范围（设计坐标，舞台 1334 高）：水滴从顶部滑到底部 */
   var RAIL_TOP = 210, RAIL_BOTTOM = 1080;
   function syncMascot(id, idx){
